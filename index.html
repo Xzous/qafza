@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#12282d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Qafza - an Arabian obby</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f2b33d' d='M6 6h20v20H6z'/><path fill='%230d6e6e' d='M16 2l14 14-14 14L2 16z' opacity='.85'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="stage"><b id="stageName"></b><span id="stageAr" lang="ar" dir="rtl"></span><div id="dots"></div></div>
+  <div id="stats"><span id="coins"></span><span id="falls"></span><span id="time"></span></div>
+  <button id="pauseBtn" aria-label="Pause">II</button>
+</div>
+<div id="toast" role="status"></div>
+<div id="flash"></div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="jumpBtn">Jump</button>
+</div>
+
+<main id="menu">
+  <section>
+    <h1><span lang="ar" dir="rtl">قفزة</span>Qafza</h1>
+    <p id="menuText">Ten stages from the oasis to the palace. Don't fall in the desert.</p>
+    <div id="outfits" role="radiogroup" aria-label="Outfit"></div>
+    <div id="actions">
+      <button id="play" class="main">Play</button>
+      <button id="restart">Start over</button>
+      <button id="mute">Music: on</button>
+    </div>
+    <p id="help"><b>WASD</b> or arrows to move, <b>Space</b> to jump, drag the mouse or <b>Q</b>/<b>E</b> to turn the camera, wheel to zoom, <b>R</b> to go back to the checkpoint.</p>
+    <p id="helpTouch" hidden>Left stick to move, <b>Jump</b> on the right, and drag anywhere else to turn the camera. Turn your phone sideways for a wider view.</p>
+    <p id="best"></p>
+  </section>
+</main>
+
+<script src="lib/three.min.js"></script>
+<script src="js/art.js"></script>
+<script src="js/level.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
