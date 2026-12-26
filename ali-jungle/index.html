@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ali's jungle adventure</title>
+<meta name="description" content="Ride the dinosaurs. Bring the baby home. A free 3D block-world dinosaur game for kids, on phones and computers.">
+<meta property="og:title" content="Ali's jungle adventure">
+<meta property="og:description" content="Ride the dinosaurs. Bring the baby home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xzous.github.io/qafza/ali-jungle/">
+<meta property="og:image" content="https://xzous.github.io/qafza/ali-jungle/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a1d10;--paper:#fff4d8;--wood:#8f5f30;--dark:#4b2f16;--sun:#ffb52e}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#9fdcf7;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{font:700 17px/1.35 Nunito,"Trebuchet MS",sans-serif;color:var(--ink)}[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#hud{position:fixed;inset:0;pointer-events:none;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}#hud button{pointer-events:auto}
+#say{margin:0;width:100%;max-width:620px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--wood),0 4px 0 var(--dark);padding:12px 16px;font-size:clamp(16px,2.4vw,20px);text-align:center;text-wrap:balance}
+#say.pop{animation:p .25s}@keyframes p{from{transform:scale(.94)}}
+#chips{display:flex;gap:6px}#chips button{width:60px;height:66px;padding:2px;background:var(--wood);box-shadow:inset 0 0 0 3px var(--dark);color:#fff;font-size:13px;line-height:1;display:flex;flex-direction:column;align-items:center}
+#chips img{width:44px;height:44px;object-fit:contain}#chips button[aria-pressed=true]{background:var(--sun);color:var(--ink);box-shadow:inset 0 0 0 3px #fff}#chips button:disabled{opacity:.7}#chips button:disabled img{filter:brightness(0) opacity(.55)}
+#chips .hint{animation:h .35s 8 alternate}@keyframes h{to{transform:translateY(7px);background:var(--sun)}}
+#act{position:absolute;right:18px;bottom:26px;width:112px;height:112px;background:var(--sun);box-shadow:inset 0 0 0 5px #fff,0 6px 0 var(--dark);font:700 21px/1.05 "Pixelify Sans",Nunito,sans-serif}#act:active{transform:translateY(5px);box-shadow:inset 0 0 0 5px #fff,0 1px 0 var(--dark)}
+#joy{position:absolute;left:0;top:0;width:120px;height:120px;background:#0003;box-shadow:inset 0 0 0 5px #fffc;display:grid;place-items:center;opacity:.75}#joy.on{opacity:1}#nub{width:52px;height:52px;background:#fff;box-shadow:inset 0 -6px 0 #0002}
+#snd{position:absolute;right:10px;bottom:158px;min-height:44px;padding:0 12px;background:#0006;color:#fff;font-size:14px}
+#title{position:fixed;inset:0;overflow:hidden;background:#22381f}
+#art{position:absolute;inset:0 0 26%;overflow:hidden}#art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:77% 50%;transform-origin:70% 40%;animation:drift 16s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.07)}}
+#art::after{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(#22381f00,#22381fcc 62%,#22381f)}
+#leaf i{position:absolute;top:-30px;width:var(--s);height:var(--s);left:var(--x);background:var(--c);animation:fall var(--t) linear var(--w) infinite}@keyframes fall{to{transform:translate(-70px,110vh) rotate(560deg)}}
+#menu{position:absolute;left:0;right:0;bottom:0;padding:0 18px max(22px,3.6vh);display:flex;flex-direction:column;align-items:center;text-align:center}
+#title h1{margin:0 0 14px;font:700 clamp(50px,15.5vw,82px)/.84 "Pixelify Sans",Nunito,sans-serif;color:#ffcf4a}
+#title h1{text-shadow:0 5px 0 #c4751a,0 10px 0 var(--dark),4px 5px 0 var(--dark),-4px 5px 0 var(--dark),4px 0 0 var(--dark),-4px 0 0 var(--dark),0 -4px 0 var(--dark),0 18px 22px #0009}
+#title h1 span{display:block;animation:land .7s cubic-bezier(.2,1.5,.4,1) both}#title h1 span+span{font-size:.62em;line-height:1;color:#fff;animation-delay:.18s;text-shadow:0 4px 0 #b9c9a4,0 8px 0 var(--dark),3px 4px 0 var(--dark),-3px 4px 0 var(--dark),3px 0 0 var(--dark),-3px 0 0 var(--dark),0 -3px 0 var(--dark)}@keyframes land{from{transform:translateY(-70px) scale(1.15);opacity:0}}
+#title p{margin:0 0 18px;color:#fff4d8;font-size:17px;max-width:22em}#btns{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%;max-width:300px}#btns .go{width:100%}
+#play:not(:disabled){animation:beat 1.5s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.045)}}#play:disabled{opacity:.75}.go:active{translate:0 5px}
+#wipe{position:fixed;inset:0;display:grid;overflow:hidden;z-index:5}#wipe i{box-shadow:inset 0 0 0 2px #0001,inset 0 6px 0 #ffffff1f,inset 0 -6px 0 #0002}#wipe.in i{animation:bin .3s var(--d) cubic-bezier(.3,1.4,.6,1) both}#wipe.out i{animation:bin .32s var(--d) ease-in reverse both}@keyframes bin{from{transform:scale(0) rotate(-40deg)}}
+@media(min-aspect-ratio:1/1){#art{inset:0}#art img{object-position:60% 32%}#art::after{inset:0;background:linear-gradient(90deg,#22381fd9,#22381f8c 34%,#22381f00 58%)}#menu{right:auto;top:0;width:min(50%,620px);justify-content:center;padding:14px 0 14px 4vw}#title h1{font-size:clamp(46px,min(9vw,21vh),124px)}}
+.go{min-height:66px;padding:0 44px;background:var(--sun);box-shadow:inset 0 0 0 5px #fff,0 6px 0 var(--dark);font:700 30px/1 "Pixelify Sans",Nunito,sans-serif}.go.b{font-size:20px;min-height:52px;background:var(--paper)}
+#end{position:fixed;inset:0;overflow:auto;background:var(--paper);padding:28px 18px 40px;text-align:center}#end h2{font:700 clamp(36px,9vw,64px)/1 "Pixelify Sans",Nunito,sans-serif;margin:0 0 16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:900px;margin:26px auto}#cards img{width:120px;height:120px;object-fit:contain;background:#bfe6a0;box-shadow:inset 0 0 0 4px #6fa84a}#cards p{margin:8px 0 0}
+details{max-width:640px;margin:0 auto;text-align:start;font-weight:700}summary{min-height:44px;cursor:pointer}
+@media(max-height:480px){#hud{padding:6px;align-items:flex-start}#say{width:auto;max-width:calc(100% - 340px);font-size:15px;padding:8px 12px}#chips{position:absolute;right:6px;top:6px}#act{width:98px;height:98px;bottom:18px}#snd{bottom:auto;top:80px}#title p{margin-bottom:10px;font-size:15px}#title h1{margin-bottom:12px}#title .go{min-height:52px;font-size:25px}#title .go.b{min-height:44px;font-size:18px}#btns{gap:11px}}
+@media(prefers-reduced-motion:reduce){#say.pop,#chips .hint,#art img,#title h1 span,#play:not(:disabled){animation:none}#leaf{display:none}#chips .hint{background:var(--sun)}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A block jungle. Drag on the left to walk, drag on the right to look."></canvas>
+<div id="hud" hidden><p id="say" aria-live="polite"></p><div id="chips"></div><div id="joy"><div id="nub"></div></div><button id="snd">Sound on</button><button id="act"><span>Jump</span></button></div>
+<section id="title"><div id="art"><img src="cover.jpg" alt="Ali in the jungle with a T. rex, a long-necked dinosaur, a Triceratops and a baby gorilla"></div><div id="leaf" aria-hidden="true"></div><div id="menu"><h1><span>Ali's</span><span>jungle adventure</span></h1><p>Ride the dinosaurs. Bring the baby home.</p><div id="btns"><button class="go" id="play" disabled>Building…</button><button class="go b" id="cont" hidden>Keep going</button></div></div></section>
+<div id="wipe" aria-hidden="true" hidden></div>
+<section id="end" hidden></section>
+<script>document.getElementById('leaf').innerHTML=[...Array(13)].map((_,i)=>`<i style="--x:${(i*37+11)%104}%;--s:${8+i*5%11}px;--c:${['#7ed04b','#489a3c','#ffb52e','#ff7a59'][i%4]};--t:${7+i*3%6}s;--w:${-(i*1.7).toFixed(1)}s"></i>`).join('')</script>
+<script src="three.min.js"></script>
+<script src="models.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
